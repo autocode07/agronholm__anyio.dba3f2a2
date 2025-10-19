@@ -537,9 +537,7 @@ async def run_sync_in_worker_thread(
         limiter: Optional['CapacityLimiter'] = None) -> T_Retval:
     def thread_worker():
         try:
-            with claim_worker_thread('asyncio'):
-                threadlocals.loop = loop
-                result = func(*args)
+            pass
         except BaseException as exc:
             if not loop.is_closed():
                 loop.call_soon_threadsafe(limiter.release_on_behalf_of, task)
