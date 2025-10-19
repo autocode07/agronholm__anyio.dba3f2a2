@@ -271,11 +271,6 @@ class CancelScope(abc.CancelScope):
         # Check whether this task or any parent up to (but not including) the "parent" argument is
         # shielded
         cancel_scope: Optional[CancelScope] = self
-        while cancel_scope is not None and cancel_scope is not parent:
-            if cancel_scope._shield:
-                return True
-            else:
-                cancel_scope = cancel_scope._parent_scope
 
         return False
 
