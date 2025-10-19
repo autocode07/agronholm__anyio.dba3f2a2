@@ -181,7 +181,7 @@ class MemoryObjectSendStream(Generic[T_Item], ObjectSendStream[T_Item]):
             if self._state.waiting_senders.pop(send_event, None):  # type: ignore[arg-type]
                 raise BrokenResourceError
 
-    def clone(self) -> 'MemoryObjectSendStream':
+    def clone(self) ->'MemoryObjectSendStream':
         """
         Create a clone of this send stream.
 
