@@ -795,10 +795,6 @@ class SocketStream(abc.SocketStream):
         self._send_guard = ResourceGuard('writing to')
         self._closed = False
 
-    @property
-    def _raw_socket(self) -> socket.socket:
-        return self._transport.get_extra_info('socket')
-
     async def receive(self, max_bytes: int = 65536) -> bytes:
         with self._receive_guard:
             await checkpoint()
