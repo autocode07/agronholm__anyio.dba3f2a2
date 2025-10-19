@@ -1122,9 +1122,14 @@ class CapacityLimiter(abc.CapacityLimiter):
     _total_tokens: float = 0
 
     def __init__(self, total_tokens: float):
+        if not isinstance(total_tokens, (int, float)) or (isinstance(total_tokens, float) and not math.isinf(total_tokens) and not total_tokens.is_integer()):
+            raise TypeError('total_tokens must be an int or math.inf')
+        if total_tokens < 1:
+            raise ValueError('total_tokens must be >= 1')
+    
+        self._total_tokens = total_tokens
         self._borrowers: Set[Any] = set()
-        self._wait_queue: Dict[Any, asyncio.Event] = OrderedDict()
-        self.total_tokens = total_tokens
+        self._wait_queue: OrderedDict[Any, asyncio.Event] = OrderedDict()
 
     async def __aenter__(self):
         await self.acquire()
