@@ -682,6 +682,7 @@ class Process(abc.Process):
 
     @property
     def stdin(self) -> Optional[abc.ByteSendStream]:
+        """TODO: Implement this function"""
         return self._stdin
 
     @property
