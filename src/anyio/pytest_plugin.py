@@ -28,27 +28,21 @@ def extract_backend_and_options(backend) -> Tuple[str, Dict[str, Any]]:
 
 
 @contextmanager
+@contextmanager
 def get_runner(backend_name: str, backend_options: Dict[str, Any]) -> Iterator[TestRunner]:
+    """TODO: Implement this function"""
     global _current_runner
-    if _current_runner:
-        yield _current_runner
-        return
-
+    
     asynclib = get_asynclib(backend_name)
-    token = None
-    if sniffio.current_async_library_cvar.get(None) is None:
-        # Since we're in control of the event loop, we can cache the name of the async library
-        token = sniffio.current_async_library_cvar.set(backend_name)
-
+    runner = asynclib.TestRunner(backend_options)
+    
+    old_runner = _current_runner
+    _current_runner = runner
+    
     try:
-        backend_options = backend_options or {}
-        with asynclib.TestRunner(**backend_options) as runner:
-            _current_runner = runner
-            yield runner
+        yield runner
     finally:
-        _current_runner = None
-        if token:
-            sniffio.current_async_library_cvar.reset(token)
+        _current_runner = old_runner
 
 
 def pytest_configure(config):
