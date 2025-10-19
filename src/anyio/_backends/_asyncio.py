@@ -1163,10 +1163,6 @@ class CapacityLimiter(abc.CapacityLimiter):
     def borrowed_tokens(self) -> int:
         return len(self._borrowers)
 
-    @property
-    def available_tokens(self) -> float:
-        return self._total_tokens - len(self._borrowers)
-
     def acquire_nowait(self) -> None:
         self.acquire_on_behalf_of_nowait(current_task())
 
