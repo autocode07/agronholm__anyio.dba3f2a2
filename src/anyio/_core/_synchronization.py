@@ -134,9 +134,9 @@ class Condition:
                         exc_tb: Optional[TracebackType]) -> None:
         self.release()
 
-    def _check_acquired(self) -> None:
-        if self._owner_task != get_current_task():
-            raise RuntimeError('The current task is not holding the underlying lock')
+    def _check_acquired(self) ->None:
+        """TODO: Implement this function"""
+        pass
 
     async def acquire(self) -> None:
         """Acquire the underlying lock."""
